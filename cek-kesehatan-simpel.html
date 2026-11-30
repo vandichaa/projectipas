@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Kesehatan</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #e6f4f1; color: #12302b; padding: 16px; }
+        .kotak { max-width: 380px; margin: auto; background: white; padding: 24px; border-radius: 16px; box-shadow: 0 8px 24px #0f766e33; }
+        h3 { margin-top: 0; color: #0f766e; font-size: 1.5rem; }
+        input { display: block; width: 100%; box-sizing: border-box; padding: 10px; margin-top: 4px; border: 1px solid #bcd3ce; border-radius: 8px; font: inherit; }
+        button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #0f766e; color: white; font: bold 1rem system-ui; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; text-align: center; }
+        th, td { border: 1px solid #bcd3ce; padding: 8px; }
+        .saran { padding: 12px; border-radius: 8px; border-left: 6px solid; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="kotak">
+    <h3>Cek Kesehatan (BMI)</h3>
+    <p>Untuk usia 20 tahun ke atas</p>
+
+    Nama <input id="nama" type="text"><br><br>
+    Tinggi (cm) <input id="tinggi" type="number"><br><br>
+    Berat (kg) <input id="berat" type="number"><br><br>
+
+    <button onclick="hitung()">Hitung</button>
+
+    <div id="hasil"></div>
+    </div>
+
+    <script>
+        function hitung() {
+            let nama = document.getElementById("nama").value;
+            let tinggi = Number(document.getElementById("tinggi").value);
+            let berat = Number(document.getElementById("berat").value);
+            let hasil = document.getElementById("hasil");
+
+            if (tinggi <= 0 || berat <= 0) {
+                hasil.innerHTML = "Isi tinggi dan berat dulu";
+                return;
+            }
+
+            let meter = tinggi / 100;
+            let bmi = Math.round(berat / (meter * meter) * 10) / 10;
+
+            let kategori = "";
+            let saran = "";
+            let warna = "";
+            if (bmi < 18.5) {
+                kategori = "Berat badan kurang";
+                saran = "Makan teratur dengan gizi seimbang, cukupi protein, dan konsultasikan ke tenaga kesehatan.";
+                warna = "#3b82f6";
+            } else if (bmi < 23) {
+                kategori = "Normal";
+                saran = "Bagus, pertahankan pola makan seimbang, rutin bergerak, dan tidur cukup.";
+                warna = "#16a34a";
+            } else if (bmi < 25) {
+                kategori = "Berat badan berlebih";
+                saran = "Perbanyak sayur dan buah, kurangi minuman manis, dan rutin berolahraga.";
+                warna = "#ca8a04";
+            } else {
+                kategori = "Obesitas";
+                saran = "Sebaiknya konsultasi ke dokter atau ahli gizi. Mulai dari aktivitas ringan seperti jalan kaki.";
+                warna = "#dc2626";
+            }
+
+            hasil.innerHTML = `
+                <table border="1">
+                    <tr><th>Nama</th><th>BMI</th><th>Kategori</th></tr>
+                    <tr><td></td><td>${bmi}</td><td>${kategori}</td></tr>
+                </table>
+                <div class="saran" style="border-color:${warna}; background:${warna}18">
+                    <b>Saran:</b> ${saran}
+                </div>
+                <p><small>Hasil ini hanya perkiraan, bukan diagnosis.</small></p>`;
+            hasil.querySelector("td").textContent = nama;
+        }
+    </script>
+</body>
+</html>
